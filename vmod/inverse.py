@@ -254,7 +254,8 @@ class Inverse:
         backend = emcee.backends.HDFBackend(name+'.h5')
         backend.reset(nwalkers, ndim)
         
-        with Pool() as pool:
+        # with Pool() as pool:
+        with Pool(processes=nwalkers) as pool:
             if move is None:
                 sampler = emcee.EnsembleSampler(nwalkers, ndim, self.log_probability, pool=pool, backend=backend)
             else:
@@ -784,7 +785,9 @@ class Inverse:
                 defo+=s.forward(linpars)
             param_cnt += s.get_num_params()
         
-        self.residual(linparst)
+        ##########################
+        # xself.residual(linparst)
+        ##########################
         
         #############THIS PART IS FOR REGULARIZATION#################
         if not rmod is None:
